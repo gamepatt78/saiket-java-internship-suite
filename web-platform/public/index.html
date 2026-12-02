@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axiom Workbench — Modular Java &amp; Full-Stack Suite</title>
+  <meta name="description" content="A lightweight, production-ready web suite implementing six core engineering modules: precision calculator, temperature converter, task ledger, number guessing game, text analyzer, and multi-account banking.">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to workspace content</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          id="menu-toggle"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="sidebar-nav"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+        </button>
+        <a href="#overview" class="brand" data-route="overview">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="3" stroke="#1E40AF" stroke-width="2"/>
+            <path d="M7 16L12 6L17 16" stroke="#0F172A" stroke-width="1.8" stroke-linecap="square"/>
+            <path d="M9 13H15" stroke="#1E40AF" stroke-width="1.8"/>
+          </svg>
+          <span class="brand-text">
+            <strong>Axiom Workbench</strong>
+            <span class="brand-sub">SKS Java &amp; Web Suite</span>
+          </span>
+        </a>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <span id="active-breadcrumb" class="breadcrumb">Overview</span>
+      </div>
+
+      <div class="topbar-right" id="auth-controls">
+        <span class="muted-label">Checking session…</span>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+      <aside id="sidebar-nav" class="sidebar" aria-label="Module Navigation">
+        <div class="sidebar-section">
+          <p class="sidebar-heading">Workspace</p>
+          <nav class="nav-list">
+            <a href="#overview" class="nav-link" data-route="overview">
+              <span class="nav-index">00</span>
+              <span>Overview</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-heading">Modules (Tasks 1–6)</p>
+          <nav class="nav-list">
+            <a href="#calculator" class="nav-link" data-route="calculator">
+              <span class="nav-index">01</span>
+              <span>Calculator</span>
+            </a>
+            <a href="#temperature" class="nav-link" data-route="temperature">
+              <span class="nav-index">02</span>
+              <span>Temperature</span>
+            </a>
+            <a href="#todos" class="nav-link" data-route="todos">
+              <span class="nav-index">03</span>
+              <span>To-Do Ledger</span>
+            </a>
+            <a href="#game" class="nav-link" data-route="game">
+              <span class="nav-index">04</span>
+              <span>Number Guess</span>
+            </a>
+            <a href="#analyzer" class="nav-link" data-route="analyzer">
+              <span class="nav-index">05</span>
+              <span>Text Analyzer</span>
+            </a>
+            <a href="#banking" class="nav-link" data-route="banking">
+              <span class="nav-index">06</span>
+              <span>Banking System</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="sidebar-meta">
+            Modular architecture backed by SQLite &amp; Node.js, paired with standalone Java 21 packages per task.
+          </p>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-root" class="view-root" aria-live="polite">
+          <div class="loading-state">Loading workspace…</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="auth-dialog" class="modal-dialog" aria-labelledby="auth-dialog-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="auth-dialog-title">Workspace Account</h2>
+        <button id="auth-dialog-close" class="icon-btn" type="button" aria-label="Close authentication dialog">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Authentication mode">
+        <button id="tab-login" class="tab-btn active" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button id="tab-register" class="tab-btn" type="button" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="stack-form" novalidate>
+        <div id="auth-name-group" class="form-group" hidden>
+          <label for="auth-name">Full Name</label>
+          <input id="auth-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Patel">
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Minimum 8 characters">
+        </div>
+        <div id="auth-feedback" class="alert" hidden role="alert"></div>
+        <button id="auth-submit-btn" class="btn btn-primary btn-full" type="submit">Sign In</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

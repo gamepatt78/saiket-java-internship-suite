@@ -1,0 +1,14 @@
+{
+  "name": "axiom-workbench-sks",
+  "version": "1.0.0",
+  "description": "SaiKet Systems Java Development Internship Suite & Full-Stack Web Workbench",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node web-platform/server.js",
+    "dev": "node --watch web-platform/server.js",
+    "test": "node --test web-platform/tests/*.test.js"
+  }
+}

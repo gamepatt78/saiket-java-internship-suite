@@ -1,0 +1,6 @@
+SaiKet Systems Java Development Internship
+Task 5 Sample Document for Text File Analysis
+
+Clean software architecture relies on modularity, readability, and predictable error handling.
+Java provides strong typing, object-oriented design, and robust file I/O utilities for text processing.
+Test searching for words such as Java, systems, or architecture.

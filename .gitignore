@@ -1,0 +1,13 @@
+node_modules/
+.env
+web-platform/.env
+web-platform/data/
+*.class
+out/
+dist/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.zip
+Saiket_Systems_Internship_Submission/
+SKS  Java Development Task.pdf

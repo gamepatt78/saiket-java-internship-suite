@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: axiom-workbench-sks
+    runtime: node
+    plan: free
+    buildCommand: "node --version"
+    startCommand: "HOST=0.0.0.0 node web-platform/server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /tmp/axiom-workbench.sqlite
